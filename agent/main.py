@@ -476,8 +476,8 @@ def maybe_send_report(state, trades, now_utc, today_et):
     final = today_et > PILOT_END or (today_et == PILOT_END and now_utc.astimezone(ET).hour >= 17)
     if final:
         key = "final"
-    elif today_et not in trading_days() or not (now_utc.hour >= 13):
-        return
+    elif today_et not in trading_days() or not (now_ist.hour * 60 + now_ist.minute >= 18 * 60 + 15):
+        return  # daily report goes out in the evening IST, before the US open
     if state["reports_sent"].get(key):
         return
     subject, text, html = build_report(state, trades, now_utc, final=final)
