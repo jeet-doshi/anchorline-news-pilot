@@ -1,1 +1,33 @@
-[]
+[
+  {
+    "id": "b404371e",
+    "symbol": "QBTS",
+    "side": "long",
+    "status": "pending",
+    "qty": 730,
+    "est_price": 8.84,
+    "entry_price": 8.84,
+    "entry_order_id": "50bb7cfb-e99b-4571-9224-0bfc5baeda0e",
+    "entry_date": "2026-12-16",
+    "decided_at": "2026-12-16T19:05:09.934180+00:00",
+    "planned_exit_date": "2026-12-18",
+    "horizon_days": 2,
+    "source": "alpaca_benzinga",
+    "source_trust": 0.58,
+    "conviction": 0.65,
+    "score": 0.377,
+    "size_pct": 6.45,
+    "expected_move_pct": 5.5,
+    "reason": "D-Wave announced a $15 million purchase agreement with QuantumCT for a 17-qubit system, representing its first commercial sale of a gate-model quantum computer. This concrete contract win validates commercial adoption of its new technology architecture while the stock is essentially unchanged today (+0.97%).",
+    "risks": "Implementation and milestone delivery risks, as well as general volatility in emerging quantum computing equities.",
+    "news": {
+      "headline": "QuantumCT Enters into $15M Purchase Agreement for a D-Wave Gate-Model Quantum Computer",
+      "url": "https://www.barchart.com/press-releases/9307258/quantumct-enters-into-15m-purchase-agreement-for-a-d-wave-gate-model-quantum-computer",
+      "doc_url": null,
+      "published": "2026-12-16T19:02:59Z",
+      "source": "alpaca_benzinga",
+      "id": "bz-145817494"
+    },
+    "model": "gemini-3.8-flash"
+  }
+]
