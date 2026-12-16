@@ -326,11 +326,17 @@ def find_entries(state, trades, now_utc, now_et, today):
     held = {t["symbol"] for t in open_trades}
     banned = set(rules.get("banned_symbols", []))
     allowed = set(rules.get("allowed_symbols_only") or [])
+    try:
+        assets = alpaca.us_assets()
+    except Exception as ex:  # noqa: BLE001
+        log(f"asset list error: {ex}")
+        return
     cand = []
     for i in items:
         if i["source"] == "sec_edgar_8k" and not any(x in i["summary"] for x in SEC_USEFUL_ITEMS):
             continue
-        syms = [s for s in i["symbols"] if s not in held and s not in banned and (not allowed or s in allowed)]
+        syms = [s for s in i["symbols"] if s not in held and s not in banned and (not allowed or s in allowed)
+                and news.matches_company(s, i, assets)]
         if syms:
             i["symbols"] = syms
             cand.append(i)
@@ -351,7 +357,7 @@ def find_entries(state, trades, now_utc, now_et, today):
             prev = float((sn.get("prevDailyBar") or {}).get("c") or 0)
             if px < float(rules["min_price"]):
                 continue
-            sym_info[s] = {"price": px,
+            sym_info[s] = {"us_listed_name": assets.get(s, {}).get("name"), "price": px,
                            "change_today_pct": round((px / prev - 1) * 100, 2) if prev else None,
                            "iex_volume_today": (sn.get("dailyBar") or {}).get("v")}
         if not sym_info:

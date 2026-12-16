@@ -137,3 +137,28 @@ def enrich_sec(item, max_chars=1800):
     except Exception:  # noqa: BLE001
         pass
     return item
+
+
+_STOP = {"inc", "corp", "corporation", "co", "company", "ltd", "limited", "plc", "holdings", "holding",
+         "group", "the", "class", "common", "stock", "shares", "ordinary", "sa", "nv", "ag", "llc", "lp",
+         "trust", "international", "technologies", "technology", "american", "depositary", "ads", "new",
+         "of", "and", "&", "a", "b", "c", "-", "inc.", "corp.", "co.", "ltd."}
+
+
+def _name_tokens(name):
+    words = re.findall(r"[A-Za-z0-9']+", name.lower())
+    return [w for w in words if w not in _STOP and len(w) >= 3][:2]
+
+
+def matches_company(symbol, item, assets):
+    """True if the news really is about the US-listed company behind this ticker."""
+    a = assets.get(symbol)
+    if not a:
+        return False
+    text = (item.get("headline", "") + " " + item.get("summary", "")).lower()
+    if item["source"] == "sec_edgar_8k":
+        return True  # mapped from the filer's own SEC CIK
+    toks = _name_tokens(a["name"])
+    if not toks:
+        return symbol.lower() in text
+    return toks[0] in text or f"({symbol.lower()})" in text or f":{symbol.lower()}" in text.replace(" ", "")

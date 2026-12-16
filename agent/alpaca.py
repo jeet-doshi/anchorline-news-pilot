@@ -112,3 +112,17 @@ def news(start_iso, limit=50):
         if not token:
             break
     return items
+
+
+_assets = None
+
+
+def us_assets():
+    """symbol -> {name, exchange} for active, tradable US equities on major exchanges."""
+    global _assets
+    if _assets is None:
+        rows = t("GET", "/assets", params={"status": "active", "asset_class": "us_equity"})
+        _assets = {a["symbol"]: {"name": a.get("name") or "", "exchange": a.get("exchange")}
+                   for a in rows if a.get("tradable") and a.get("exchange") in
+                   ("NYSE", "NASDAQ", "AMEX", "ARCA", "BATS")}
+    return _assets

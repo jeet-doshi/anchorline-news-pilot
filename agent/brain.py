@@ -91,7 +91,12 @@ How to judge:
 - Consider whether the move has already happened: the snapshot shows today's % change. A stock already up >15%
   on the news is usually a skip unless the news is still being digested.
 - Avoid illiquid names (low volume), penny stocks, SPACs and leveraged ETFs.
-- A trade without a good reason is worse than no trade. Most items should be "skip". It is fine to buy nothing.
+- Check us_listed_name: if the news is about a different company (e.g. a UK/European firm sharing the ticker),
+  it is a "skip".
+- A trade without a good reason is worse than no trade. It is fine to buy nothing in a run.
+- Pace: the committee needs about 20 completed trades over the pilot. When a clear, specific catalyst is present
+  (guidance raise, beat-and-raise, M&A target, big contract, FDA approval, major upgrade with large target change),
+  take it with honest conviction rather than waiting for a perfect setup. Typically 0-3 buys per run.
 - Only "buy" (we cannot short). Bad news = skip.
 - conviction is your honest probability-like score; it is multiplied by the source's trust score to size the trade.
 - Return one idea per news item you considered seriously (include skips for notable items, briefly).
