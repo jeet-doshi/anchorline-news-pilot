@@ -1,0 +1,6 @@
+{
+  "name": "anchorline-news-pilot",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" }
+}

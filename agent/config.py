@@ -39,7 +39,7 @@ PRICES = {
     "claude-haiku-5-5": (0.10, 0.50),
 }
 
-DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "")
+DASHBOARD_URL = os.environ.get("DASHBOARD_URL") or "https://anchorline-news-pilot.vercel.app"
 
 PILOT_START = "2026-12-14"
 PILOT_END = "2026-12-18"
