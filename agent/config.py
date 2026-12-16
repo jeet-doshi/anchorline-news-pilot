@@ -31,13 +31,14 @@ OWNER_EMAIL = os.environ.get("OWNER_EMAIL", "squad_1@pg27.mesaschool.co").lower(
 REPORT_TO = os.environ.get("REPORT_TO", OWNER_EMAIL)
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-MODEL = os.environ.get("LLM_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("LLM_MODEL") or "gemini-3.8-flash"
 # USD per million tokens (input, output) for cost tracking on the dashboard.
 PRICES = {
     "gemini-2.5-flash": (0.30, 2.50),
     "gemini-2.5-pro": (1.25, 10.0),
     "gemini-3-flash": (0.50, 3.00),
     "gemini-3-pro": (2.00, 12.0),
+    "gemini-3.8-flash": (0.50, 3.00),
 }
 
 DASHBOARD_URL = os.environ.get("DASHBOARD_URL") or "https://anchorline-news-pilot-zeta.vercel.app"
