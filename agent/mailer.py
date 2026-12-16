@@ -7,7 +7,9 @@ from email.header import decode_header, make_header
 from email.message import EmailMessage
 from email.utils import parseaddr
 
-from .config import BOT_EMAIL, BOT_EMAIL_APP_PASSWORD
+from .config import BOT_EMAIL, BOT_EMAIL_APP_PASSWORD, OWNER_EMAIL
+
+WATCH_DOMAIN = OWNER_EMAIL.split("@")[-1].split(".", 1)[-1]  # e.g. mesaschool.co
 
 
 def _dec(v):
@@ -59,7 +61,8 @@ def fetch_recent(seen_ids, days=10):
         M.select("INBOX")
         import datetime as _dt
         since = (_dt.date.today() - _dt.timedelta(days=days)).strftime("%d-%b-%Y")
-        typ, data = M.search(None, f'(SINCE "{since}")')
+        # Privacy: the bot inbox may be a personal Gmail, so only pilot-related mail is ever fetched.
+        typ, data = M.search(None, f'(SINCE "{since}" FROM "{WATCH_DOMAIN}")')
         for num in (data[0].split() if data and data[0] else [])[-60:]:
             typ, hdr = M.fetch(num, "(BODY.PEEK[HEADER.FIELDS (MESSAGE-ID)])")
             mid = email.message_from_bytes(hdr[0][1]).get("Message-ID", "").strip() or f"num-{num.decode()}"
