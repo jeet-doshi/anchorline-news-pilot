@@ -126,7 +126,8 @@ function series(D) {
   if (h && h.timestamp) {
     pts = h.timestamp.map((t, i) => ({x: t * 1000, y: h.equity[i]})).filter(p => p.y && p.x >= Date.parse("2026-12-10"));
   }
-  if (pts.length < 3 && D.equity_history) pts = D.equity_history.map(p => ({x: Date.parse(p.t), y: p.equity}));
+  if (D.equity_history && D.equity_history.length > pts.length) pts = D.equity_history.map(p => ({x: Date.parse(p.t), y: p.equity}));
+  if (!pts.length) pts.push({x: Date.parse("2026-12-14T14:30:00Z"), y: START});
   if (D.account) pts.push({x: Date.now(), y: D.account.equity});
   return pts;
 }
