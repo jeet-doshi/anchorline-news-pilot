@@ -135,7 +135,7 @@ function lineChart(id, pts, scale = 1) {
   const data = pts.map(p => ({x: p.x, y: p.y * scale}));
   const cfg = {type: "line", data: {datasets: [{data, borderColor: "#0f5c4a", backgroundColor: "rgba(15,92,74,.08)", fill: true, pointRadius: 0, tension: .2}]},
     options: {maintainAspectRatio: false, plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => money(c.parsed.y), title: c => new Date(c[0].parsed.x).toLocaleString("en-IN", {timeZone: "Asia/Kolkata"})}}},
-      scales: {x: {type: "linear", ticks: {callback: v => new Date(v).toLocaleDateString("en-IN", {day: "2-digit", month: "short"}), maxTicksLimit: 7}},
+      scales: {x: {type: "linear", ticks: {callback: v => new Date(v).toLocaleString("en-IN", {timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"}), maxTicksLimit: 6}},
                y: {ticks: {callback: v => "$" + Math.round(v).toLocaleString()}}}}};
   if (charts[id]) charts[id].destroy();
   charts[id] = new Chart($(id), cfg);
