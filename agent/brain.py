@@ -1,22 +1,22 @@
-"""Claude calls: pick trades from news, read Karthik's emails. Every call's cost is logged."""
+"""Gemini calls: pick trades from news, read Karthik's emails. Every call's cost is logged."""
 import json
+import time
 from datetime import datetime, timezone
 from typing import List, Literal, Optional
 
-import anthropic
-from pydantic import BaseModel, Field
+import requests
+from pydantic import BaseModel, Field, ValidationError
 
 from . import store
-from .config import ANTHROPIC_API_KEY, MODEL, PRICES
+from .config import GEMINI_API_KEY, MODEL, PRICES
 
-client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY or None, max_retries=3)
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
 def _log_cost(kind, usage):
-    pin, pout = PRICES.get(MODEL, (4.0, 20.0))
-    inp = (usage.input_tokens or 0) + (getattr(usage, "cache_read_input_tokens", 0) or 0) \
-        + (getattr(usage, "cache_creation_input_tokens", 0) or 0)
-    out = usage.output_tokens or 0
+    pin, pout = PRICES.get(MODEL, (0.30, 2.50))
+    inp = int(usage.get("promptTokenCount", 0) or 0)
+    out = int(usage.get("candidatesTokenCount", 0) or 0) + int(usage.get("thoughtsTokenCount", 0) or 0)
     usd = inp / 1e6 * pin + out / 1e6 * pout
     costs = store.load("costs", {})
     day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -27,23 +27,39 @@ def _log_cost(kind, usage):
     c["output_tokens"] += out
     c["calls"] += 1
     c["by_kind"][kind] = round(c["by_kind"].get(kind, 0.0) + usd, 5)
+    c["model"] = MODEL
     store.save("costs", costs)
     return usd
 
 
-def _call(kind, system, user, schema, effort="medium", max_tokens=16000):
-    resp = client.messages.parse(
-        model=MODEL,
-        max_tokens=max_tokens,
-        system=system,
-        messages=[{"role": "user", "content": user}],
-        output_format=schema,
-        output_config={"effort": effort},
-    )
-    _log_cost(kind, resp.usage)
-    if resp.stop_reason == "refusal" or resp.parsed_output is None:
-        raise RuntimeError(f"model gave no usable output (stop_reason={resp.stop_reason})")
-    return resp.parsed_output
+def _call(kind, system, user, schema, effort=None, max_tokens=16000):
+    schema_txt = json.dumps(schema.model_json_schema())
+    body = {
+        "systemInstruction": {"parts": [{"text": system + "\n\nReply with ONLY a JSON object that matches "
+                                         "this JSON schema:\n" + schema_txt}]},
+        "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2,
+                             "maxOutputTokens": max_tokens},
+    }
+    last = None
+    for attempt in range(3):
+        r = requests.post(GEMINI_URL.format(model=MODEL), json=body, timeout=120,
+                          headers={"x-goog-api-key": GEMINI_API_KEY})
+        if r.status_code in (429, 500, 503):
+            last = f"{r.status_code} {r.text[:200]}"
+            time.sleep(5 + attempt * 10)
+            continue
+        if r.status_code >= 400:
+            raise RuntimeError(f"Gemini {r.status_code}: {r.text[:300]}")
+        data = r.json()
+        _log_cost(kind, data.get("usageMetadata", {}))
+        try:
+            text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+            text = text.strip().removeprefix("```json").removesuffix("```").strip()
+            return schema.model_validate_json(text)
+        except (KeyError, IndexError, ValidationError, ValueError) as ex:
+            last = f"bad output: {ex}"[:300]
+    raise RuntimeError(f"Gemini call failed: {last}")
 
 
 # ---------------------------------------------------------------- trade selection

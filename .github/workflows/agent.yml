@@ -33,7 +33,8 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           BOT_EMAIL: ${{ secrets.BOT_EMAIL }}
           BOT_EMAIL_APP_PASSWORD: ${{ secrets.BOT_EMAIL_APP_PASSWORD }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
           DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
         run: python -m agent.main tick
       - name: Save journal
