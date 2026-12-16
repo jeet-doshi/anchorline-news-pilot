@@ -3,10 +3,10 @@
     "id": "b404371e",
     "symbol": "QBTS",
     "side": "long",
-    "status": "pending",
-    "qty": 730,
+    "status": "open",
+    "qty": 730.0,
     "est_price": 8.84,
-    "entry_price": 8.84,
+    "entry_price": 8.83,
     "entry_order_id": "50bb7cfb-e99b-4571-9224-0bfc5baeda0e",
     "entry_date": "2026-12-16",
     "decided_at": "2026-12-16T19:05:09.934180+00:00",
@@ -28,6 +28,10 @@
       "source": "alpaca_benzinga",
       "id": "bz-145817494"
     },
-    "model": "gemini-3.8-flash"
+    "model": "gemini-3.8-flash",
+    "entry_time": "2026-12-16T19:05:37.843812711Z",
+    "last_price": 8.8501,
+    "unrealized_pct": 0.228,
+    "deadline": "2026-12-18"
   }
 ]
