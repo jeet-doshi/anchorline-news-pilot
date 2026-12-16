@@ -1,0 +1,89 @@
+{
+ "note": "Illustrative split of the $100,000 practice portfolio across the 14 client families (units bought at the start of the pilot).",
+ "families": [
+  {
+   "id": "F01",
+   "name": "Iyer family",
+   "contribution": 12000,
+   "share_pct": 12.0
+  },
+  {
+   "id": "F02",
+   "name": "Ramaswamy family",
+   "contribution": 10000,
+   "share_pct": 10.0
+  },
+  {
+   "id": "F03",
+   "name": "Krishnan family",
+   "contribution": 9000,
+   "share_pct": 9.0
+  },
+  {
+   "id": "F04",
+   "name": "Subramaniam family",
+   "contribution": 8500,
+   "share_pct": 8.5
+  },
+  {
+   "id": "F05",
+   "name": "Natarajan family",
+   "contribution": 8000,
+   "share_pct": 8.0
+  },
+  {
+   "id": "F06",
+   "name": "Venkatesh family",
+   "contribution": 7500,
+   "share_pct": 7.5
+  },
+  {
+   "id": "F07",
+   "name": "Balasubramanian family",
+   "contribution": 7000,
+   "share_pct": 7.0
+  },
+  {
+   "id": "F08",
+   "name": "Sundaram family",
+   "contribution": 7000,
+   "share_pct": 7.0
+  },
+  {
+   "id": "F09",
+   "name": "Raghavan family",
+   "contribution": 6500,
+   "share_pct": 6.5
+  },
+  {
+   "id": "F10",
+   "name": "Chandrasekar family",
+   "contribution": 6000,
+   "share_pct": 6.0
+  },
+  {
+   "id": "F11",
+   "name": "Gopal family",
+   "contribution": 5500,
+   "share_pct": 5.5
+  },
+  {
+   "id": "F12",
+   "name": "Murugan family",
+   "contribution": 5000,
+   "share_pct": 5.0
+  },
+  {
+   "id": "F13",
+   "name": "Palani family",
+   "contribution": 4500,
+   "share_pct": 4.5
+  },
+  {
+   "id": "F14",
+   "name": "Senthil family",
+   "contribution": 3500,
+   "share_pct": 3.5
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+name: pilot-agent
+
+on:
+  schedule:
+    # every 10 min from 13:00 to 21:50 UTC on weekdays (US session 14:30-21:00 UTC, report ~13:00 UTC = 18:30 IST)
+    - cron: "*/10 13-21 * * 1-5"
+    # every 2 hours otherwise, to read emails and send the final report
+    - cron: "7 */2 * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: pilot-agent
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agent/requirements.txt
+      - run: pip install -r agent/requirements.txt
+      - name: Run one tick
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          BOT_EMAIL: ${{ secrets.BOT_EMAIL }}
+          BOT_EMAIL_APP_PASSWORD: ${{ secrets.BOT_EMAIL_APP_PASSWORD }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+        run: python -m agent.main tick
+      - name: Save journal
+        if: always()
+        run: |
+          git config user.name "anchorline-pilot-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "pilot: tick $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

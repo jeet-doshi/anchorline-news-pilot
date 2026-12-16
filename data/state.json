@@ -1,0 +1,47 @@
+{
+  "rules": {
+    "max_position_pct": 10.0,
+    "max_hold_trading_days": 3,
+    "min_cash_pct": 10.0,
+    "stop_loss_pct": 4.0,
+    "take_profit_pct": 6.0,
+    "max_new_trades_per_day": 10,
+    "max_open_positions": 10,
+    "min_score": 0.33,
+    "min_price": 5.0,
+    "trading_enabled": true,
+    "allow_short": false,
+    "banned_symbols": [],
+    "allowed_symbols_only": [],
+    "extra_instructions": []
+  },
+  "rule_changes": [],
+  "sources": {
+    "sec_edgar_8k": {
+      "prior": 0.62,
+      "wins": 0,
+      "losses": 0,
+      "trades": 0,
+      "pnl_usd": 0.0,
+      "avg_return_pct": 0.0,
+      "trust": 0.62
+    },
+    "alpaca_benzinga": {
+      "prior": 0.58,
+      "wins": 0,
+      "losses": 0,
+      "trades": 0,
+      "pnl_usd": 0.0,
+      "avg_return_pct": 0.0,
+      "trust": 0.58
+    }
+  },
+  "seen_news": [],
+  "seen_emails": [],
+  "inbox_log": [],
+  "reports_sent": {},
+  "day_notes": {},
+  "last_tick": null,
+  "last_news_check": null,
+  "tick_log": []
+}

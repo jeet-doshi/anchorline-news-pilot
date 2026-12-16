@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchorline Capital · News-Driven Pilot</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#14202b;--mute:#5d6b78;--line:#e3e7ec;--accent:#0f5c4a;--pos:#127a3b;--neg:#b3261e;--chip:#eef3f1}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--accent);color:#fff;padding:18px 28px}
+  header h1{margin:0;font-size:20px;font-weight:600}
+  header .sub{opacity:.85;font-size:13px;margin-top:2px}
+  nav{display:flex;gap:6px;padding:12px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  nav button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--ink)}
+  nav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  nav .status{margin-left:auto;color:var(--mute);font-size:12px;align-self:center}
+  main{padding:20px 28px;max-width:1400px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .tile .k{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .tile .v{font-size:22px;font-weight:600;margin-top:4px}
+  .tile .s{color:var(--mute);font-size:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+  .card h2{font-size:15px;margin:0 0 10px}
+  .card p.help{color:var(--mute);margin:-4px 0 10px;font-size:12.5px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mute);font-weight:500;font-size:12px;white-space:nowrap}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .pos{color:var(--pos)} .neg{color:var(--neg)}
+  .chip{display:inline-block;background:var(--chip);border-radius:20px;padding:1px 8px;font-size:11.5px;white-space:nowrap}
+  .chip.open{background:#e6f0fb}.chip.closed{background:#eceff2}.chip.pending{background:#fff4d6}.chip.cancelled{background:#f7e3e1}
+  .reason{max-width:520px}
+  .reason small{color:var(--mute);display:block;margin-top:3px}
+  a{color:var(--accent)}
+  .two{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+  @media(max-width:900px){.two{grid-template-columns:1fr}}
+  .view{display:none}.view.on{display:block}
+  .big{font-size:44px;font-weight:700;margin:4px 0}
+  .muted{color:var(--mute)}
+  pre.log{background:#0e1620;color:#cfe3d9;padding:12px;border-radius:8px;max-height:320px;overflow:auto;font-size:12px}
+  select{padding:7px 10px;border-radius:8px;border:1px solid var(--line);font-size:14px}
+  .chartbox{height:280px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Anchorline Capital · Autonomous News-Driven Pilot</h1>
+  <div class="sub">$100,000 Alpaca paper portfolio · test window 14–18 Dec 2026 · every trade opened on a specific news event, closed within 3 trading days</div>
+</header>
+<nav>
+  <button data-v="karthik" class="on">Investment head (Karthik)</button>
+  <button data-v="family">Client family view</button>
+  <button data-v="owner">Owner summary (Mr Anand)</button>
+  <span class="status" id="status">Loading…</span>
+</nav>
+<main>
+  <!-- KARTHIK -->
+  <section class="view on" id="v-karthik">
+    <div class="grid" id="k-tiles"></div>
+    <div class="two">
+      <div class="card"><h2>Portfolio value</h2><div class="chartbox"><canvas id="k-chart"></canvas></div></div>
+      <div class="card"><h2>Rules in force</h2><div id="k-rules"></div></div>
+    </div>
+    <div class="card"><h2>Open positions</h2><div id="k-positions"></div></div>
+    <div class="card"><h2>Every trade, with its reason and news</h2>
+      <p class="help">Each row is one position: the news that triggered it, the model's written reason, the source's trust at the time, and the outcome. Order IDs match the Alpaca paper account.</p>
+      <div id="k-trades"></div></div>
+    <div class="two">
+      <div class="card"><h2>Cost of running the system, per day</h2><div id="k-costs"></div></div>
+      <div class="card"><h2>Source trust (learned)</h2><p class="help">Trust starts at a prior and moves with each closed trade (Beta-Bernoulli update). Trade size = model conviction × source trust.</p><div id="k-sources"></div></div>
+    </div>
+    <div class="card"><h2>Emails and instruction changes</h2><div id="k-inbox"></div></div>
+    <div class="card"><h2>Why the system did or didn't trade (model notes)</h2><div id="k-notes"></div></div>
+    <div class="card"><h2>Agent activity log (latest runs)</h2><pre class="log" id="k-log"></pre></div>
+  </section>
+
+  <!-- FAMILY -->
+  <section class="view" id="v-family">
+    <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <b>Family:</b> <select id="f-select"></select>
+      <span class="muted" id="f-note"></span>
+    </div>
+    <div class="grid" id="f-tiles"></div>
+    <div class="card"><h2>Your share over the pilot</h2><div class="chartbox"><canvas id="f-chart"></canvas></div></div>
+    <div class="card"><h2>What your money is invested in right now</h2><div id="f-holdings"></div></div>
+    <div class="card"><h2>Recent completed trades (in plain words)</h2><div id="f-trades"></div></div>
+  </section>
+
+  <!-- OWNER -->
+  <section class="view" id="v-owner">
+    <div class="card">
+      <div class="muted">Portfolio value</div>
+      <div class="big" id="o-value">–</div>
+      <div id="o-change" style="font-size:18px"></div>
+      <p id="o-line" style="margin-top:14px;font-size:15px"></p>
+    </div>
+    <div class="grid" id="o-tiles"></div>
+    <div class="card"><h2>Progress</h2><div class="chartbox"><canvas id="o-chart"></canvas></div></div>
+  </section>
+</main>
+<script>
+const START = 100000;
+const $ = (id) => document.getElementById(id);
+const money = (x) => (x < 0 ? "-$" : "$") + Math.abs(x).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const pct = (x) => (x >= 0 ? "+" : "") + x.toFixed(2) + "%";
+const cls = (x) => x > 0 ? "pos" : x < 0 ? "neg" : "";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ist = (t) => t ? new Date(t).toLocaleString("en-IN", {timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"}) : "";
+const tile = (k, v, s, c = "") => `<div class="tile"><div class="k">${k}</div><div class="v ${c}">${v}</div><div class="s">${s || ""}</div></div>`;
+const charts = {};
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.v));
+function show(v) {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  history.replaceState(null, "", "#" + v);
+}
+if (location.hash) show(location.hash.slice(1));
+
+function series(D) {
+  const h = D.history;
+  let pts = [];
+  if (h && h.timestamp) {
+    pts = h.timestamp.map((t, i) => ({x: t * 1000, y: h.equity[i]})).filter(p => p.y && p.x >= Date.parse("2026-12-10"));
+  }
+  if (pts.length < 3 && D.equity_history) pts = D.equity_history.map(p => ({x: Date.parse(p.t), y: p.equity}));
+  if (D.account) pts.push({x: Date.now(), y: D.account.equity});
+  return pts;
+}
+function lineChart(id, pts, scale = 1) {
+  const data = pts.map(p => ({x: p.x, y: p.y * scale}));
+  const cfg = {type: "line", data: {datasets: [{data, borderColor: "#0f5c4a", backgroundColor: "rgba(15,92,74,.08)", fill: true, pointRadius: 0, tension: .2}]},
+    options: {maintainAspectRatio: false, plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => money(c.parsed.y), title: c => new Date(c[0].parsed.x).toLocaleString("en-IN", {timeZone: "Asia/Kolkata"})}}},
+      scales: {x: {type: "linear", ticks: {callback: v => new Date(v).toLocaleDateString("en-IN", {day: "2-digit", month: "short"}), maxTicksLimit: 7}},
+               y: {ticks: {callback: v => "$" + Math.round(v).toLocaleString()}}}}};
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart($(id), cfg);
+}
+
+function render(D) {
+  const acct = D.account || {equity: START, cash: START, last_equity: START};
+  const trades = D.trades || [];
+  const st = D.state || {};
+  const closed = trades.filter(t => t.status === "closed");
+  const open = trades.filter(t => t.status === "open" || t.status === "pending");
+  const wins = closed.filter(t => t.pnl_usd > 0).length;
+  const realized = closed.reduce((a, t) => a + t.pnl_usd, 0);
+  const costs = D.costs || {};
+  const totalCost = Object.values(costs).reduce((a, c) => a + c.llm_usd, 0);
+  const eq = acct.equity, chg = eq - START, chgPct = (eq / START - 1) * 100;
+  const dayPct = acct.last_equity ? (eq / acct.last_equity - 1) * 100 : 0;
+  const pts = series(D);
+  const lastTick = st.last_tick ? ist(st.last_tick) : "never";
+  $("status").textContent = `Agent last ran ${lastTick} IST · market ${D.clock?.is_open ? "OPEN" : "closed"} · refreshed ${ist(D.generated_at)}`;
+
+  // ---------- Karthik
+  $("k-tiles").innerHTML =
+    tile("Portfolio value", money(eq), `${pct(chgPct)} vs $100k start`, cls(chg)) +
+    tile("Today", pct(dayPct), "vs previous close", cls(dayPct)) +
+    tile("Cash", money(acct.cash), `${(acct.cash / eq * 100).toFixed(1)}% of portfolio`) +
+    tile("Completed trades", `${closed.length} / 20`, `${open.length} open now`) +
+    tile("Win rate", closed.length ? Math.round(wins / closed.length * 100) + "%" : "–", `realised ${money(realized)}`, cls(realized)) +
+    tile("AI running cost", "$" + totalCost.toFixed(2), "to date; hosting $0");
+  lineChart("k-chart", pts);
+
+  const r = st.rules || {};
+  $("k-rules").innerHTML = `<table>
+    <tr><td>Max per stock</td><td class="num">${r.max_position_pct}%</td></tr>
+    <tr><td>Exit within</td><td class="num">${r.max_hold_trading_days} trading days</td></tr>
+    <tr><td>Cash reserve</td><td class="num">≥ ${r.min_cash_pct}%</td></tr>
+    <tr><td>Stop-loss / target</td><td class="num">-${r.stop_loss_pct}% / +${r.take_profit_pct}%</td></tr>
+    <tr><td>New trades per day</td><td class="num">≤ ${r.max_new_trades_per_day}</td></tr>
+    <tr><td>Trading</td><td class="num">${r.trading_enabled === false ? "<b class=neg>PAUSED</b>" : "active"}</td></tr>
+    <tr><td>Banned symbols</td><td class="num">${(r.banned_symbols || []).join(", ") || "none"}</td></tr>
+    </table>` + ((r.extra_instructions || []).length ? "<p><b>Standing instructions from Karthik:</b></p><ul>" + r.extra_instructions.map(i => `<li>${esc(i.text)} <span class="muted">(${ist(i.since)})</span></li>`).join("") + "</ul>" : "");
+
+  const pos = D.positions || [];
+  const tradeBySym = Object.fromEntries(open.map(t => [t.symbol, t]));
+  $("k-positions").innerHTML = pos.length ? `<table><tr><th>Symbol</th><th class=num>Qty</th><th class=num>Entry</th><th class=num>Now</th><th class=num>Value</th><th class=num>% of portfolio</th><th class=num>P&L</th><th>Exit by</th></tr>` +
+    pos.map(p => { const t = tradeBySym[p.symbol] || {}; return `<tr><td><b>${p.symbol}</b></td><td class=num>${p.qty}</td><td class=num>${money(+p.avg_entry_price)}</td><td class=num>${money(+p.current_price)}</td><td class=num>${money(+p.market_value)}</td><td class=num>${(+p.market_value / eq * 100).toFixed(1)}%</td><td class="num ${cls(+p.unrealized_pl)}">${money(+p.unrealized_pl)} (${pct(+p.unrealized_plpc * 100)})</td><td>${t.deadline || t.planned_exit_date || ""}</td></tr>`; }).join("") + "</table>"
+    : "<p class=muted>No open positions.</p>";
+
+  const sorted = [...trades].sort((a, b) => (b.decided_at || "").localeCompare(a.decided_at || ""));
+  $("k-trades").innerHTML = sorted.length ? `<table><tr><th>Decided (IST)</th><th>Symbol</th><th>Status</th><th class=num>Qty</th><th class=num>Entry → Exit</th><th class=num>P&L</th><th>Source · trust · score</th><th>Reason & news</th></tr>` +
+    sorted.map(t => `<tr><td>${ist(t.decided_at)}</td><td><b>${t.symbol}</b><br><span class=muted>${t.size_pct ?? ""}%</span></td>
+      <td><span class="chip ${t.status}">${t.status}</span>${t.exit_reason ? `<br><span class=muted>${esc(t.exit_reason)}</span>` : ""}</td>
+      <td class=num>${t.qty}</td><td class=num>${money(t.entry_price)}${t.exit_price ? " → " + money(t.exit_price) : ""}</td>
+      <td class="num ${cls(t.pnl_usd ?? t.unrealized_pct)}">${t.pnl_usd != null ? money(t.pnl_usd) + "<br>" + pct(t.return_pct) : t.unrealized_pct != null ? pct(t.unrealized_pct) + "<br><span class=muted>unrealised</span>" : ""}</td>
+      <td>${t.source}<br><span class=muted>trust ${t.source_trust} · conv ${(+t.conviction).toFixed(2)} · score ${t.score}</span></td>
+      <td class=reason>${esc(t.reason)}<small>📰 <a href="${esc(t.news?.url)}" target=_blank rel=noopener>${esc(t.news?.headline)}</a>${t.news?.doc_url ? ` · <a href="${esc(t.news.doc_url)}" target=_blank>filing text</a>` : ""} · ${ist(t.news?.published)}</small>
+      <small>Risks: ${esc(t.risks)}</small>${t.lesson ? `<small>Lesson: ${esc(t.lesson)}</small>` : ""}<small>Order ${esc(t.entry_order_id)}</small></td></tr>`).join("") + "</table>"
+    : "<p class=muted>No trades yet. The agent trades only when a news item clears the bar.</p>";
+
+  const days = Object.keys(costs).sort().reverse();
+  $("k-costs").innerHTML = days.length ? `<table><tr><th>Date (UTC)</th><th class=num>AI calls</th><th class=num>Tokens in / out</th><th class=num>AI cost</th><th class=num>Hosting + data + broker</th><th class=num>Total</th></tr>` +
+    days.map(d => { const c = costs[d]; return `<tr><td>${d}</td><td class=num>${c.calls}</td><td class=num>${c.input_tokens.toLocaleString()} / ${c.output_tokens.toLocaleString()}</td><td class=num>$${c.llm_usd.toFixed(3)}</td><td class=num>$0.00</td><td class=num><b>$${(c.llm_usd + (c.infra_usd || 0)).toFixed(3)}</b></td></tr>`; }).join("") + "</table><p class=help>Infrastructure runs on free tiers: GitHub Actions (scheduler), Vercel (dashboard), Alpaca paper + market data, SEC EDGAR, Gmail.</p>"
+    : "<p class=muted>No AI calls yet.</p>";
+
+  const src = st.sources || {};
+  $("k-sources").innerHTML = `<table><tr><th>Source</th><th class=num>Trust</th><th class=num>W/L</th><th class=num>Avg return</th><th class=num>P&L</th></tr>` +
+    Object.entries(src).map(([k, s]) => `<tr><td>${k}</td><td class=num><b>${s.trust.toFixed(2)}</b><br><span class=muted>prior ${s.prior}</span></td><td class=num>${s.wins}/${s.losses}</td><td class="num ${cls(s.avg_return_pct)}">${pct(s.avg_return_pct)}</td><td class="num ${cls(s.pnl_usd)}">${money(s.pnl_usd)}</td></tr>`).join("") + "</table>";
+
+  const inbox = [...(st.inbox_log || [])].reverse();
+  $("k-inbox").innerHTML = inbox.length ? `<table><tr><th>Received (IST)</th><th>From</th><th>Subject</th><th>What the system did</th></tr>` +
+    inbox.map(e => `<tr><td>${ist(e.received)}</td><td>${esc(e.from)}</td><td>${esc(e.subject)}</td><td>${esc(e.summary || "")}${e.applied?.length ? "<br><b>Applied:</b> " + esc(e.applied.join("; ")) : ""}<br><span class=muted>${esc(e.action)}</span></td></tr>`).join("") + "</table>"
+    : "<p class=muted>No emails received yet. Rule changes are accepted only from the investment head's address.</p>";
+
+  const notes = st.day_notes || {};
+  $("k-notes").innerHTML = Object.keys(notes).sort().reverse().map(d => `<p><b>${d}</b></p><ul>` + [...notes[d]].reverse().slice(0, 8).map(n => `<li><span class=muted>${ist(n.t)}</span> ${esc(n.note)}</li>`).join("") + "</ul>").join("") || "<p class=muted>No notes yet.</p>";
+  $("k-log").textContent = [...(st.tick_log || [])].reverse().slice(0, 25).map(t => t.log.join("\n")).join("\n—\n") || "No runs yet.";
+
+  // ---------- Family
+  const fams = (D.families && D.families.families) || [];
+  const sel = $("f-select");
+  if (!sel.options.length) {
+    fams.forEach(f => sel.add(new Option(`${f.name} (${f.id})`, f.id)));
+    sel.value = (fams[6] || fams[0] || {}).id;
+    sel.onchange = () => render(window.__D);
+  }
+  const fam = fams.find(f => f.id === sel.value) || fams[0];
+  if (fam) {
+    const share = fam.share_pct / 100, val = eq * share;
+    $("f-note").textContent = `Your family owns ${fam.share_pct.toFixed(1)}% of the pilot portfolio. ${D.families.note || ""}`;
+    $("f-tiles").innerHTML =
+      tile("Your share today", money(val), `you put in ${money(fam.contribution)}`) +
+      tile("Gain / loss", money(val - fam.contribution), pct(chgPct), cls(chg)) +
+      tile("Today", money(val - acct.last_equity * share), pct(dayPct), cls(dayPct)) +
+      tile("Held in cash", money(acct.cash * share), "safe, uninvested");
+    lineChart("f-chart", pts, share);
+    $("f-holdings").innerHTML = pos.length ? `<table><tr><th>Company</th><th class=num>Your slice</th><th class=num>Change since bought</th><th>Why we bought it</th></tr>` +
+      pos.map(p => { const t = tradeBySym[p.symbol] || {}; return `<tr><td><b>${p.symbol}</b></td><td class=num>${money(+p.market_value * share)}</td><td class="num ${cls(+p.unrealized_plpc)}">${pct(+p.unrealized_plpc * 100)}</td><td class=reason>${esc(t.reason || "")}</td></tr>`; }).join("") + "</table>"
+      : "<p class=muted>Your share is fully in cash right now.</p>";
+    $("f-trades").innerHTML = closed.length ? "<ul>" + [...closed].reverse().slice(0, 12).map(t => `<li>Bought <b>${t.symbol}</b> after: “${esc(t.news?.headline)}”. Sold ${t.return_pct >= 0 ? "up" : "down"} <span class="${cls(t.return_pct)}">${pct(t.return_pct)}</span> — your family's part: <span class="${cls(t.pnl_usd)}">${money(t.pnl_usd * share)}</span>.</li>`).join("") + "</ul>"
+      : "<p class=muted>No completed trades yet.</p>";
+  }
+
+  // ---------- Owner
+  $("o-value").textContent = money(eq);
+  $("o-change").innerHTML = `<span class="${cls(chg)}">${money(chg)} (${pct(chgPct)})</span> <span class=muted>since the pilot started with $100,000</span>`;
+  const best = [...closed].sort((a, b) => b.pnl_usd - a.pnl_usd)[0], worst = [...closed].sort((a, b) => a.pnl_usd - b.pnl_usd)[0];
+  $("o-line").textContent = `${closed.length} trades completed (${wins} winners), ${open.length} positions open, ${(acct.cash / eq * 100).toFixed(0)}% in cash. ` +
+    (r.trading_enabled === false ? "Trading is currently paused on Karthik's instruction." : "The system is trading on its own, only on specific news, with at most " + r.max_position_pct + "% in any one stock.");
+  $("o-tiles").innerHTML =
+    tile("Today", pct(dayPct), money(eq - acct.last_equity), cls(dayPct)) +
+    tile("Realised profit", money(realized), "from closed trades", cls(realized)) +
+    tile("Best trade", best ? best.symbol : "–", best ? money(best.pnl_usd) : "", best ? cls(best.pnl_usd) : "") +
+    tile("Worst trade", worst ? worst.symbol : "–", worst ? money(worst.pnl_usd) : "", worst ? cls(worst.pnl_usd) : "") +
+    tile("Running cost", "$" + totalCost.toFixed(2), "AI usage to date");
+  lineChart("o-chart", pts);
+}
+
+async function load() {
+  try {
+    const r = await fetch("/api/data", {cache: "no-store"});
+    const D = await r.json();
+    window.__D = D;
+    render(D);
+  } catch (e) {
+    $("status").textContent = "Could not load data: " + e.message;
+  }
+}
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
