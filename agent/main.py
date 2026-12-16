@@ -482,7 +482,9 @@ def maybe_send_report(state, trades, now_utc, today_et):
         return
     subject, text, html = build_report(state, trades, now_utc, final=final)
     to = [REPORT_TO] + state["rules"].get("report_cc", [])
-    mailer.send(to, subject, text, html)
+    if not mailer.send(to, subject, text, html):
+        log("report not sent: email not configured")
+        return
     state["reports_sent"][key] = now_utc.isoformat()
     state["last_report_at"] = now_utc.isoformat()
     log(f"report sent: {subject}")
