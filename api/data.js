@@ -45,6 +45,17 @@ export default async function handler(req, res) {
     safe("families", () => repoFile("families", { families: [] })),
     safe("equity_history", () => repoFile("equity_history", [])),
   ]);
+  // No Alpaca keys on Vercel (or Alpaca unreachable): use the snapshot the agent writes every run.
+  if (!out.account || !out.positions) {
+    const snap = await repoFile("snapshot", null);
+    if (snap) {
+      out.account = out.account || { equity: snap.equity, cash: snap.cash, last_equity: snap.last_equity || snap.equity };
+      out.positions = out.positions || snap.positions || [];
+      out.clock = out.clock || { is_open: !!snap.market_open };
+      out.snapshot_time = snap.t;
+      out.errors = [];
+    }
+  }
   if (out.state) {
     delete out.state.seen_news;
     delete out.state.seen_emails;

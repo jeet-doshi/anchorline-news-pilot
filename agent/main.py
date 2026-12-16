@@ -498,6 +498,7 @@ def snapshot_portfolio(trades):
             "t": datetime.now(timezone.utc).isoformat(),
             "equity": float(acct["equity"]), "cash": float(acct["cash"]),
             "last_equity": float(acct.get("last_equity") or 0),
+            "market_open": bool(alpaca.clock().get("is_open")),
             "positions": [{k: p[k] for k in ("symbol", "qty", "avg_entry_price", "current_price",
                                              "market_value", "unrealized_pl", "unrealized_plpc")}
                           for p in pos],
