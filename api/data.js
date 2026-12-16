@@ -36,7 +36,7 @@ export default async function handler(req, res) {
       return { equity: +a.equity, cash: +a.cash, last_equity: +a.last_equity, buying_power: +a.buying_power, status: a.status };
     }),
     safe("positions", () => alpaca("/positions")),
-    safe("history", () => alpaca("/account/portfolio/history?period=1M&timeframe=15Min&extended_hours=false")),
+    safe("history", () => alpaca("/account/portfolio/history?start=2026-12-14T14:30:00Z&timeframe=15Min&extended_hours=false")),
     safe("orders", () => alpaca("/orders?status=all&limit=200&after=2026-12-13T00:00:00Z&direction=desc")),
     safe("clock", () => alpaca("/clock")),
     safe("trades", () => repoFile("trades", [])),
