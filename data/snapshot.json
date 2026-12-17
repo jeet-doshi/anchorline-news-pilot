@@ -1,6 +1,6 @@
 {
-  "t": "2026-12-17T13:28:45.510413+00:00",
-  "equity": 100177.6,
+  "t": "2026-12-17T13:33:49.430624+00:00",
+  "equity": 100142.27,
   "cash": 93554.09,
   "last_equity": 99897.79,
   "market_open": false,
@@ -9,10 +9,10 @@
       "symbol": "QBTS",
       "qty": "730",
       "avg_entry_price": "8.83",
-      "current_price": "9.0733",
-      "market_value": "6623.509",
-      "unrealized_pl": "177.609",
-      "unrealized_plpc": "0.02755"
+      "current_price": "9.0249",
+      "market_value": "6588.177",
+      "unrealized_pl": "142.277",
+      "unrealized_plpc": "0.02207"
     }
   ]
 }
