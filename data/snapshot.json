@@ -1,6 +1,6 @@
 {
-  "t": "2026-12-17T20:23:16.840520+00:00",
-  "equity": 100771.51,
+  "t": "2026-12-17T20:28:19.993381+00:00",
+  "equity": 100828.79,
   "cash": 66752.71,
   "last_equity": 99897.79,
   "market_open": true,
@@ -9,46 +9,46 @@
       "symbol": "BA",
       "qty": "44",
       "avg_entry_price": "152.63",
-      "current_price": "152.915",
-      "market_value": "6728.26",
-      "unrealized_pl": "12.54",
-      "unrealized_plpc": "0.00187"
+      "current_price": "153.17",
+      "market_value": "6739.48",
+      "unrealized_pl": "23.76",
+      "unrealized_plpc": "0.00354"
     },
     {
       "symbol": "GLXY",
       "qty": "682",
       "avg_entry_price": "9.9",
-      "current_price": "10.41",
-      "market_value": "7099.62",
-      "unrealized_pl": "347.82",
-      "unrealized_plpc": "0.05152"
+      "current_price": "10.445",
+      "market_value": "7123.49",
+      "unrealized_pl": "371.69",
+      "unrealized_plpc": "0.05505"
     },
     {
       "symbol": "MRK",
       "qty": "45",
       "avg_entry_price": "137",
-      "current_price": "137.17",
-      "market_value": "6172.65",
-      "unrealized_pl": "7.65",
-      "unrealized_plpc": "0.00124"
+      "current_price": "137.53",
+      "market_value": "6188.85",
+      "unrealized_pl": "23.85",
+      "unrealized_plpc": "0.00387"
     },
     {
       "symbol": "RTX",
       "qty": "36",
       "avg_entry_price": "197.1",
-      "current_price": "196.815",
-      "market_value": "7085.34",
-      "unrealized_pl": "-10.26",
-      "unrealized_plpc": "-0.00145"
+      "current_price": "197.01",
+      "market_value": "7092.36",
+      "unrealized_pl": "-3.24",
+      "unrealized_plpc": "-0.00046"
     },
     {
       "symbol": "SHAK",
       "qty": "103",
       "avg_entry_price": "67.12",
-      "current_price": "67.31",
-      "market_value": "6932.93",
-      "unrealized_pl": "19.57",
-      "unrealized_plpc": "0.00283"
+      "current_price": "67.3",
+      "market_value": "6931.9",
+      "unrealized_pl": "18.54",
+      "unrealized_plpc": "0.00268"
     }
   ]
 }
