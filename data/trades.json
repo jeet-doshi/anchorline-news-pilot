@@ -30,18 +30,21 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-16T19:05:37.843812711Z",
-    "last_price": 9.265,
-    "unrealized_pct": 4.926,
-    "deadline": "2026-12-18"
+    "last_price": 9.3799,
+    "unrealized_pct": 6.228,
+    "deadline": "2026-12-18",
+    "exit_order_id": "abd9686b-0f46-4fa0-bc4d-87383b255501",
+    "exit_kind": "day",
+    "exit_reason": "take-profit (6.23%)"
   },
   {
     "id": "6e44b69a",
     "symbol": "GLXY",
     "side": "long",
-    "status": "pending",
-    "qty": 682,
+    "status": "open",
+    "qty": 682.0,
     "est_price": 9.8,
-    "entry_price": 9.8,
+    "entry_price": 9.9,
     "entry_order_id": "e052602e-1a98-41ec-9c33-026b50730eed",
     "entry_date": "2026-12-17",
     "decided_at": "2026-12-17T14:40:01.469261+00:00",
@@ -63,6 +66,10 @@
       "source": "alpaca_benzinga",
       "id": "bz-146457330"
     },
-    "model": "gemini-3.8-flash"
+    "model": "gemini-3.8-flash",
+    "entry_time": "2026-12-17T14:40:41.961163565Z",
+    "last_price": 9.91,
+    "unrealized_pct": 0.101,
+    "deadline": "2026-12-18"
   }
 ]
