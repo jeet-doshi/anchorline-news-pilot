@@ -3,7 +3,7 @@
     "id": "b404371e",
     "symbol": "QBTS",
     "side": "long",
-    "status": "open",
+    "status": "closed",
     "qty": 730.0,
     "est_price": 8.84,
     "entry_price": 8.83,
@@ -35,7 +35,12 @@
     "deadline": "2026-12-18",
     "exit_order_id": "abd9686b-0f46-4fa0-bc4d-87383b255501",
     "exit_kind": "day",
-    "exit_reason": "take-profit (6.23%)"
+    "exit_reason": "take-profit (6.23%)",
+    "exit_price": 9.37,
+    "exit_time": "2026-12-17T14:45:43.507074032Z",
+    "pnl_usd": 394.2,
+    "return_pct": 6.116,
+    "lesson": "Expected +5.5%, got +6.12% (take-profit (6.23%)). The alpaca_benzinga signal was right; its trust moved 0.58 -> 0.64."
   },
   {
     "id": "6e44b69a",
@@ -68,8 +73,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T14:40:41.961163565Z",
-    "last_price": 9.91,
-    "unrealized_pct": 0.101,
+    "last_price": 9.885,
+    "unrealized_pct": -0.152,
     "deadline": "2026-12-18"
   }
 ]
