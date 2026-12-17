@@ -73,18 +73,18 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T14:40:41.961163565Z",
-    "last_price": 10.24,
-    "unrealized_pct": 3.434,
+    "last_price": 10.275,
+    "unrealized_pct": 3.788,
     "deadline": "2026-12-18"
   },
   {
     "id": "dfea83fd",
     "symbol": "RTX",
     "side": "long",
-    "status": "pending",
-    "qty": 36,
+    "status": "open",
+    "qty": 36.0,
     "est_price": 196.98,
-    "entry_price": 196.98,
+    "entry_price": 197.1,
     "entry_order_id": "b79ace05-e4bb-4f70-bec8-df16436ce181",
     "entry_date": "2026-12-17",
     "decided_at": "2026-12-17T16:03:22.929541+00:00",
@@ -106,16 +106,20 @@
       "source": "alpaca_benzinga",
       "id": "bz-146568454"
     },
-    "model": "gemini-3.8-flash"
+    "model": "gemini-3.8-flash",
+    "entry_time": "2026-12-17T16:03:46.851823646Z",
+    "last_price": 196.73,
+    "unrealized_pct": -0.188,
+    "deadline": "2026-12-18"
   },
   {
     "id": "c8270b66",
     "symbol": "BA",
     "side": "long",
-    "status": "pending",
-    "qty": 44,
+    "status": "open",
+    "qty": 44.0,
     "est_price": 152.56,
-    "entry_price": 152.56,
+    "entry_price": 152.63,
     "entry_order_id": "5189e89c-9c66-4375-b68a-b5ebbbfeb888",
     "entry_date": "2026-12-17",
     "decided_at": "2026-12-17T16:03:22.929541+00:00",
@@ -137,6 +141,10 @@
       "source": "alpaca_benzinga",
       "id": "bz-146568467"
     },
-    "model": "gemini-3.8-flash"
+    "model": "gemini-3.8-flash",
+    "entry_time": "2026-12-17T16:03:46.856422506Z",
+    "last_price": 152.59,
+    "unrealized_pct": -0.026,
+    "deadline": "2026-12-18"
   }
 ]
