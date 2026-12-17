@@ -73,8 +73,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T14:40:41.961163565Z",
-    "last_price": 10.345,
-    "unrealized_pct": 4.495,
+    "last_price": 10.365,
+    "unrealized_pct": 4.697,
     "deadline": "2026-12-18"
   },
   {
@@ -108,8 +108,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.851823646Z",
-    "last_price": 196.47,
-    "unrealized_pct": -0.32,
+    "last_price": 196.62,
+    "unrealized_pct": -0.244,
     "deadline": "2026-12-18"
   },
   {
@@ -143,8 +143,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.856422506Z",
-    "last_price": 152.2,
-    "unrealized_pct": -0.282,
+    "last_price": 152.38,
+    "unrealized_pct": -0.164,
     "deadline": "2026-12-18"
   },
   {
@@ -178,8 +178,39 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T19:05:16.753396317Z",
-    "last_price": 67.52,
-    "unrealized_pct": 0.596,
+    "last_price": 67.59,
+    "unrealized_pct": 0.7,
     "deadline": "2026-12-18"
+  },
+  {
+    "id": "3a25a0fc",
+    "symbol": "MRK",
+    "side": "long",
+    "status": "pending",
+    "qty": 45,
+    "est_price": 137.02,
+    "entry_price": 137.02,
+    "entry_order_id": "386c4892-2867-4b4e-aabd-651600ac4612",
+    "entry_date": "2026-12-17",
+    "decided_at": "2026-12-17T20:02:04.720055+00:00",
+    "planned_exit_date": "2026-12-18",
+    "horizon_days": 1,
+    "source": "alpaca_benzinga",
+    "source_trust": 0.64,
+    "conviction": 0.55,
+    "score": 0.352,
+    "size_pct": 6.12,
+    "expected_move_pct": 2.5,
+    "reason": "Merck and Moderna announced that their Phase 2 INTerpath-005 trial met its prespecified interim efficacy threshold for disease-free survival in high-risk muscle-invasive urothelial cancer. This clinical success expands the validation of the individualized neoantigen therapy (mRNA-4157) combined with Keytruda into bladder cancer. The positive milestone provides meaningful pipeline momentum and supports post-Keytruda loss-of-exclusivity durability.",
+    "risks": "As a mega-cap pharma, upside movement on Phase 2 data may be moderate, and broader healthcare sentiment could dampen immediate gains.",
+    "news": {
+      "headline": "Merck and Moderna Report Positive Interim Results for Phase 2 INTerpath-005 Study",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3423650/0/en/fda-strategy-new-patent-protection-and-bladder-cancer-data-put-these-biotechs-in-focus.html",
+      "doc_url": null,
+      "published": "2026-12-17T20:01:47Z",
+      "source": "alpaca_benzinga",
+      "id": "bz-146917777"
+    },
+    "model": "gemini-3.8-flash"
   }
 ]
