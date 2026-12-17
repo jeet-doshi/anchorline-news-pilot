@@ -73,8 +73,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T14:40:41.961163565Z",
-    "last_price": 10.24,
-    "unrealized_pct": 3.434,
+    "last_price": 10.27,
+    "unrealized_pct": 3.737,
     "deadline": "2026-12-18"
   },
   {
@@ -108,8 +108,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.851823646Z",
-    "last_price": 196.16,
-    "unrealized_pct": -0.477,
+    "last_price": 196.11,
+    "unrealized_pct": -0.502,
     "deadline": "2026-12-18"
   },
   {
@@ -143,18 +143,18 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.856422506Z",
-    "last_price": 152.705,
-    "unrealized_pct": 0.049,
+    "last_price": 152.555,
+    "unrealized_pct": -0.049,
     "deadline": "2026-12-18"
   },
   {
     "id": "c36f919f",
     "symbol": "SHAK",
     "side": "long",
-    "status": "pending",
-    "qty": 103,
+    "status": "open",
+    "qty": 103.0,
     "est_price": 67.16,
-    "entry_price": 67.16,
+    "entry_price": 67.12,
     "entry_order_id": "dd8ab2e6-3a07-424a-bbaf-9fd552e56296",
     "entry_date": "2026-12-17",
     "decided_at": "2026-12-17T19:04:46.347488+00:00",
@@ -176,6 +176,10 @@
       "source": "alpaca_benzinga",
       "id": "bz-146824782"
     },
-    "model": "gemini-3.8-flash"
+    "model": "gemini-3.8-flash",
+    "entry_time": "2026-12-17T19:05:16.753396317Z",
+    "last_price": 67.075,
+    "unrealized_pct": -0.067,
+    "deadline": "2026-12-18"
   }
 ]
