@@ -73,8 +73,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T14:40:41.961163565Z",
-    "last_price": 10.03,
-    "unrealized_pct": 1.313,
+    "last_price": 10.24,
+    "unrealized_pct": 3.434,
     "deadline": "2026-12-18"
   },
   {
@@ -108,8 +108,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.851823646Z",
-    "last_price": 196.515,
-    "unrealized_pct": -0.297,
+    "last_price": 196.16,
+    "unrealized_pct": -0.477,
     "deadline": "2026-12-18"
   },
   {
@@ -143,8 +143,39 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.856422506Z",
-    "last_price": 152.9575,
-    "unrealized_pct": 0.215,
+    "last_price": 152.705,
+    "unrealized_pct": 0.049,
     "deadline": "2026-12-18"
+  },
+  {
+    "id": "c36f919f",
+    "symbol": "SHAK",
+    "side": "long",
+    "status": "pending",
+    "qty": 103,
+    "est_price": 67.16,
+    "entry_price": 67.16,
+    "entry_order_id": "dd8ab2e6-3a07-424a-bbaf-9fd552e56296",
+    "entry_date": "2026-12-17",
+    "decided_at": "2026-12-17T19:04:46.347488+00:00",
+    "planned_exit_date": "2026-12-18",
+    "horizon_days": 2,
+    "source": "alpaca_benzinga",
+    "source_trust": 0.64,
+    "conviction": 0.65,
+    "score": 0.416,
+    "size_pct": 6.88,
+    "expected_move_pct": 4.8,
+    "reason": "Piper Sandler initiated coverage on Shake Shack with an Overweight rating and an aggressive $104 price target, representing over 50% upside from its current price. This high-conviction initiation by a top consumer analyst coincides with the company's announced expansion into Indonesia. With shares up only 3.5% on the day, the catalyst has ample runway to continue attracting institutional inflows.",
+    "risks": "Consumer discretionary weakness, potential market pullbacks, or resistance near the $70 round-number level.",
+    "news": {
+      "headline": "Piper Sandler Initiates Coverage of Shake Shack Inc.",
+      "url": "https://www.moomoo.com/hans/news/flash/1007905919/shake-shack-inc-piper-sandler-initiates-coverage-with-overweight-rating",
+      "doc_url": null,
+      "published": "2026-12-17T19:03:28Z",
+      "source": "alpaca_benzinga",
+      "id": "bz-146824782"
+    },
+    "model": "gemini-3.8-flash"
   }
 ]
