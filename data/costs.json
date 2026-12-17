@@ -11,12 +11,12 @@
     "model": "gemini-3.8-flash"
   },
   "2026-12-17": {
-    "llm_usd": 0.06192,
-    "input_tokens": 32906,
-    "output_tokens": 15154,
-    "calls": 10,
+    "llm_usd": 0.06576,
+    "input_tokens": 34551,
+    "output_tokens": 16161,
+    "calls": 11,
     "by_kind": {
-      "trade_decision": 0.06192
+      "trade_decision": 0.06576
     },
     "infra_usd": 0.0,
     "model": "gemini-3.8-flash"
