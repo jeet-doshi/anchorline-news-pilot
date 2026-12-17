@@ -73,8 +73,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T14:40:41.961163565Z",
-    "last_price": 10.12,
-    "unrealized_pct": 2.222,
+    "last_price": 10.0619,
+    "unrealized_pct": 1.635,
     "deadline": "2026-12-18"
   }
 ]
