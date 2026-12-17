@@ -73,8 +73,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T14:40:41.961163565Z",
-    "last_price": 10.0813,
-    "unrealized_pct": 1.831,
+    "last_price": 10.06,
+    "unrealized_pct": 1.616,
     "deadline": "2026-12-18"
   },
   {
@@ -108,8 +108,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.851823646Z",
-    "last_price": 197.71,
-    "unrealized_pct": 0.309,
+    "last_price": 197.27,
+    "unrealized_pct": 0.086,
     "deadline": "2026-12-18"
   },
   {
@@ -143,8 +143,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.856422506Z",
-    "last_price": 153.165,
-    "unrealized_pct": 0.351,
+    "last_price": 153.09,
+    "unrealized_pct": 0.301,
     "deadline": "2026-12-18"
   }
 ]
