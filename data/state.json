@@ -813,7 +813,44 @@
     "bz-146607617",
     "bz-146607616",
     "sec-97d196b2a46bed1e",
-    "sec-71b84968d8eedba2"
+    "sec-71b84968d8eedba2",
+    "bz-146650148",
+    "bz-146650147",
+    "bz-146650146",
+    "bz-146650143",
+    "bz-146650139",
+    "bz-146650137",
+    "bz-146650135",
+    "bz-146650133",
+    "bz-146650132",
+    "bz-146650131",
+    "bz-146650130",
+    "bz-146650129",
+    "bz-146650127",
+    "bz-146650126",
+    "bz-146650125",
+    "bz-146650124",
+    "bz-146650123",
+    "bz-146650121",
+    "bz-146650120",
+    "bz-146650119",
+    "bz-146650118",
+    "bz-146650116",
+    "bz-146650113",
+    "bz-146650111",
+    "bz-146650110",
+    "bz-146650109",
+    "bz-146650107",
+    "bz-146650106",
+    "bz-146650105",
+    "bz-146650104",
+    "bz-146650103",
+    "bz-146650102",
+    "bz-146650101",
+    "bz-146650100",
+    "bz-146650099",
+    "bz-146650098",
+    "bz-146650097"
   ],
   "seen_emails": [],
   "inbox_log": [],
@@ -875,19 +912,16 @@
       {
         "t": "2026-12-17T16:34:54.987434+00:00",
         "note": "News flow consisted largely of minor price target adjustments, routine rating affirmations, and a ticker mismatch on BILL. An order announcement for AEBI was passed over due to severe illiquidity, leaving no actionable setups this run."
+      },
+      {
+        "t": "2026-12-17T17:05:44.871730+00:00",
+        "note": "News flow consisted of routine analyst target adjustments, minor bolt-on M&A, and a negative regulatory investigation headline for JBS. With no clear beat-and-raise, major upgrade, or material catalyst present, no buys are warranted this run."
       }
     ]
   },
-  "last_tick": "2026-12-17T17:00:22.867490+00:00",
-  "last_news_check": "2026-12-17T17:00:22.867490+00:00",
+  "last_tick": "2026-12-17T17:05:29.007244+00:00",
+  "last_news_check": "2026-12-17T17:05:29.007244+00:00",
   "tick_log": [
-    {
-      "t": "2026-12-17T05:03:59.623396+00:00",
-      "log": [
-        "05:03:59 tick 2026-12-17T05:03:59.623396+00:00 (ET Thu 00:03)",
-        "05:04:01 market closed (next open 2026-12-17T09:30:00-05:00)"
-      ]
-    },
     {
       "t": "2026-12-17T05:09:03.927485+00:00",
       "log": [
@@ -1930,6 +1964,12 @@
       "log": [
         "17:00:22 tick 2026-12-17T17:00:22.867490+00:00 (ET Thu 12:00)",
         "17:00:26 1 fresh items, none tradable after filters"
+      ]
+    },
+    {
+      "t": "2026-12-17T17:05:29.007244+00:00",
+      "log": [
+        "17:05:29 tick 2026-12-17T17:05:29.007244+00:00 (ET Thu 12:05)"
       ]
     }
   ],
