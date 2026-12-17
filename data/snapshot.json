@@ -1,6 +1,6 @@
 {
-  "t": "2026-12-17T20:53:36.044780+00:00",
-  "equity": 100678.97,
+  "t": "2026-12-17T20:58:39.269094+00:00",
+  "equity": 100836.44,
   "cash": 66752.71,
   "last_equity": 99897.79,
   "market_open": true,
@@ -9,46 +9,46 @@
       "symbol": "BA",
       "qty": "44",
       "avg_entry_price": "152.63",
-      "current_price": "152.11",
-      "market_value": "6692.84",
-      "unrealized_pl": "-22.88",
-      "unrealized_plpc": "-0.00341"
+      "current_price": "152.29",
+      "market_value": "6700.76",
+      "unrealized_pl": "-14.96",
+      "unrealized_plpc": "-0.00223"
     },
     {
       "symbol": "GLXY",
       "qty": "682",
       "avg_entry_price": "9.9",
-      "current_price": "10.245",
-      "market_value": "6987.09",
-      "unrealized_pl": "235.29",
-      "unrealized_plpc": "0.03485"
+      "current_price": "10.485",
+      "market_value": "7150.77",
+      "unrealized_pl": "398.97",
+      "unrealized_plpc": "0.05909"
     },
     {
       "symbol": "MRK",
       "qty": "45",
       "avg_entry_price": "137",
-      "current_price": "137.74",
-      "market_value": "6198.3",
-      "unrealized_pl": "33.3",
-      "unrealized_plpc": "0.0054"
+      "current_price": "137.665",
+      "market_value": "6194.925",
+      "unrealized_pl": "29.925",
+      "unrealized_plpc": "0.00485"
     },
     {
       "symbol": "RTX",
       "qty": "36",
       "avg_entry_price": "197.1",
-      "current_price": "196.54",
-      "market_value": "7075.44",
-      "unrealized_pl": "-20.16",
-      "unrealized_plpc": "-0.00284"
+      "current_price": "196.37",
+      "market_value": "7069.32",
+      "unrealized_pl": "-26.28",
+      "unrealized_plpc": "-0.0037"
     },
     {
       "symbol": "SHAK",
       "qty": "103",
       "avg_entry_price": "67.12",
-      "current_price": "67.695",
-      "market_value": "6972.585",
-      "unrealized_pl": "59.225",
-      "unrealized_plpc": "0.00857"
+      "current_price": "67.65",
+      "market_value": "6967.95",
+      "unrealized_pl": "54.59",
+      "unrealized_plpc": "0.0079"
     }
   ]
 }
