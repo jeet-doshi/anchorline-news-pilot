@@ -73,8 +73,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T14:40:41.961163565Z",
-    "last_price": 10.365,
-    "unrealized_pct": 4.697,
+    "last_price": 10.35,
+    "unrealized_pct": 4.545,
     "deadline": "2026-12-18"
   },
   {
@@ -108,8 +108,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.851823646Z",
-    "last_price": 196.62,
-    "unrealized_pct": -0.244,
+    "last_price": 196.6999,
+    "unrealized_pct": -0.203,
     "deadline": "2026-12-18"
   },
   {
@@ -143,8 +143,8 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.856422506Z",
-    "last_price": 152.38,
-    "unrealized_pct": -0.164,
+    "last_price": 152.47,
+    "unrealized_pct": -0.105,
     "deadline": "2026-12-18"
   },
   {
@@ -178,18 +178,18 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T19:05:16.753396317Z",
-    "last_price": 67.59,
-    "unrealized_pct": 0.7,
+    "last_price": 67.4575,
+    "unrealized_pct": 0.503,
     "deadline": "2026-12-18"
   },
   {
     "id": "3a25a0fc",
     "symbol": "MRK",
     "side": "long",
-    "status": "pending",
-    "qty": 45,
+    "status": "open",
+    "qty": 45.0,
     "est_price": 137.02,
-    "entry_price": 137.02,
+    "entry_price": 137.0,
     "entry_order_id": "386c4892-2867-4b4e-aabd-651600ac4612",
     "entry_date": "2026-12-17",
     "decided_at": "2026-12-17T20:02:04.720055+00:00",
@@ -211,6 +211,10 @@
       "source": "alpaca_benzinga",
       "id": "bz-146917777"
     },
-    "model": "gemini-3.8-flash"
+    "model": "gemini-3.8-flash",
+    "entry_time": "2026-12-17T20:02:30.125434954Z",
+    "last_price": 137.12,
+    "unrealized_pct": 0.088,
+    "deadline": "2026-12-18"
   }
 ]
