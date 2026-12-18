@@ -119,8 +119,8 @@
     "last_price": 201.9,
     "unrealized_pct": 2.435,
     "deadline": "2026-12-18",
-    "exit_order_id": "3bdea170-a334-4dc9-a58e-6c701900c311",
-    "exit_kind": "cls",
+    "exit_order_id": null,
+    "exit_kind": null,
     "exit_reason": "planned exit at end of holding period (market-on-close)"
   },
   {
@@ -157,8 +157,8 @@
     "last_price": 156.36,
     "unrealized_pct": 2.444,
     "deadline": "2026-12-18",
-    "exit_order_id": "3c8da75b-dd1a-4a17-afa8-535620930fbc",
-    "exit_kind": "cls",
+    "exit_order_id": null,
+    "exit_kind": null,
     "exit_reason": "planned exit at end of holding period (market-on-close)"
   },
   {
@@ -195,8 +195,8 @@
     "last_price": 68.88,
     "unrealized_pct": 2.622,
     "deadline": "2026-12-18",
-    "exit_order_id": "e4914a4e-714a-470b-8436-cf7c91ab1ce9",
-    "exit_kind": "cls",
+    "exit_order_id": null,
+    "exit_kind": null,
     "exit_reason": "planned exit at end of holding period (market-on-close)"
   },
   {
@@ -233,8 +233,8 @@
     "last_price": 136.4,
     "unrealized_pct": -0.438,
     "deadline": "2026-12-18",
-    "exit_order_id": "37d708f5-d3e0-4207-b547-1f87fb5521ad",
-    "exit_kind": "cls",
+    "exit_order_id": null,
+    "exit_kind": null,
     "exit_reason": "planned exit at end of holding period (market-on-close)"
   },
   {
@@ -271,8 +271,8 @@
     "last_price": 12.44,
     "unrealized_pct": -1.97,
     "deadline": "2026-12-18",
-    "exit_order_id": "8c909670-3b9e-4af8-bc84-6e250384c4d7",
-    "exit_kind": "cls",
+    "exit_order_id": null,
+    "exit_kind": null,
     "exit_reason": "planned exit at end of holding period (market-on-close)"
   }
 ]
