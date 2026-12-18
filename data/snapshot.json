@@ -1,6 +1,6 @@
 {
-  "t": "2026-12-18T02:20:24.794738+00:00",
-  "equity": 100712.54,
+  "t": "2026-12-18T02:25:28.851264+00:00",
+  "equity": 100700.16,
   "cash": 66752.71,
   "last_equity": 99897.79,
   "market_open": false,
@@ -9,19 +9,19 @@
       "symbol": "BA",
       "qty": "44",
       "avg_entry_price": "152.63",
-      "current_price": "151.9264",
-      "market_value": "6684.7616",
-      "unrealized_pl": "-30.9584",
-      "unrealized_plpc": "-0.00461"
+      "current_price": "151.8",
+      "market_value": "6679.2",
+      "unrealized_pl": "-36.52",
+      "unrealized_plpc": "-0.00544"
     },
     {
       "symbol": "GLXY",
       "qty": "682",
       "avg_entry_price": "9.9",
-      "current_price": "10.21",
-      "market_value": "6963.22",
-      "unrealized_pl": "211.42",
-      "unrealized_plpc": "0.03131"
+      "current_price": "10.2",
+      "market_value": "6956.4",
+      "unrealized_pl": "204.6",
+      "unrealized_plpc": "0.0303"
     },
     {
       "symbol": "MRK",
