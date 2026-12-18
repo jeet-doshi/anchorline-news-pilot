@@ -1,6 +1,6 @@
 {
-  "t": "2026-12-18T06:25:08.400871+00:00",
-  "equity": 100665.25,
+  "t": "2026-12-18T06:30:11.232233+00:00",
+  "equity": 100671.37,
   "cash": 66752.71,
   "last_equity": 99897.79,
   "market_open": false,
@@ -36,10 +36,10 @@
       "symbol": "RTX",
       "qty": "36",
       "avg_entry_price": "197.1",
-      "current_price": "197.28",
-      "market_value": "7102.08",
-      "unrealized_pl": "6.48",
-      "unrealized_plpc": "0.00091"
+      "current_price": "197.45",
+      "market_value": "7108.2",
+      "unrealized_pl": "12.6",
+      "unrealized_plpc": "0.00178"
     },
     {
       "symbol": "SHAK",
