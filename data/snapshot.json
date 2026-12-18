@@ -1,6 +1,6 @@
 {
-  "t": "2026-12-18T01:49:41.848862+00:00",
-  "equity": 100750.74,
+  "t": "2026-12-18T01:54:45.296280+00:00",
+  "equity": 100737.1,
   "cash": 66752.71,
   "last_equity": 99897.79,
   "market_open": false,
@@ -18,10 +18,10 @@
       "symbol": "GLXY",
       "qty": "682",
       "avg_entry_price": "9.9",
-      "current_price": "10.22",
-      "market_value": "6970.04",
-      "unrealized_pl": "218.24",
-      "unrealized_plpc": "0.03232"
+      "current_price": "10.2",
+      "market_value": "6956.4",
+      "unrealized_pl": "204.6",
+      "unrealized_plpc": "0.0303"
     },
     {
       "symbol": "MRK",
