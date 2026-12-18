@@ -1,6 +1,6 @@
 {
-  "t": "2026-12-18T03:00:52.143971+00:00",
-  "equity": 100676.01,
+  "t": "2026-12-18T03:05:56.116630+00:00",
+  "equity": 100665.66,
   "cash": 66752.71,
   "last_equity": 99897.79,
   "market_open": false,
@@ -27,10 +27,10 @@
       "symbol": "MRK",
       "qty": "45",
       "avg_entry_price": "137",
-      "current_price": "137.98",
-      "market_value": "6209.1",
-      "unrealized_pl": "44.1",
-      "unrealized_plpc": "0.00715"
+      "current_price": "137.75",
+      "market_value": "6198.75",
+      "unrealized_pl": "33.75",
+      "unrealized_plpc": "0.00547"
     },
     {
       "symbol": "RTX",
