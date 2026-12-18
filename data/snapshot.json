@@ -1,6 +1,6 @@
 {
-  "t": "2026-12-18T16:56:14.081092+00:00",
-  "equity": 101232.28,
+  "t": "2026-12-18T17:01:21.027102+00:00",
+  "equity": 101212.74,
   "cash": 66566.04,
   "last_equity": 100864.46,
   "market_open": true,
@@ -9,10 +9,10 @@
       "symbol": "BA",
       "qty": "44",
       "avg_entry_price": "152.63",
-      "current_price": "155.905",
-      "market_value": "6859.82",
-      "unrealized_pl": "144.1",
-      "unrealized_plpc": "0.02146"
+      "current_price": "155.92",
+      "market_value": "6860.48",
+      "unrealized_pl": "144.76",
+      "unrealized_plpc": "0.02156"
     },
     {
       "symbol": "DRTS",
@@ -27,28 +27,28 @@
       "symbol": "MRK",
       "qty": "45",
       "avg_entry_price": "137",
-      "current_price": "137.54",
-      "market_value": "6189.3",
-      "unrealized_pl": "24.3",
-      "unrealized_plpc": "0.00394"
+      "current_price": "137.39",
+      "market_value": "6182.55",
+      "unrealized_pl": "17.55",
+      "unrealized_plpc": "0.00285"
     },
     {
       "symbol": "RTX",
       "qty": "36",
       "avg_entry_price": "197.1",
-      "current_price": "202.2",
-      "market_value": "7279.2",
-      "unrealized_pl": "183.6",
-      "unrealized_plpc": "0.02588"
+      "current_price": "202.37",
+      "market_value": "7285.32",
+      "unrealized_pl": "189.72",
+      "unrealized_plpc": "0.02674"
     },
     {
       "symbol": "SHAK",
       "qty": "103",
       "avg_entry_price": "67.12",
-      "current_price": "68.79",
-      "market_value": "7085.37",
-      "unrealized_pl": "172.01",
-      "unrealized_plpc": "0.02488"
+      "current_price": "68.6",
+      "market_value": "7065.8",
+      "unrealized_pl": "152.44",
+      "unrealized_plpc": "0.02205"
     }
   ]
 }
