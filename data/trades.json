@@ -73,9 +73,12 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T14:40:41.961163565Z",
-    "last_price": 10.485,
-    "unrealized_pct": 5.909,
-    "deadline": "2026-12-18"
+    "last_price": 10.54,
+    "unrealized_pct": 6.465,
+    "deadline": "2026-12-18",
+    "exit_order_id": "9eafb4e2-ca96-4bdf-a105-4e8457a5038e",
+    "exit_kind": "day",
+    "exit_reason": "take-profit (6.46%)"
   },
   {
     "id": "dfea83fd",
@@ -108,9 +111,12 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.851823646Z",
-    "last_price": 196.48,
-    "unrealized_pct": -0.315,
-    "deadline": "2026-12-18"
+    "last_price": 197.79,
+    "unrealized_pct": 0.35,
+    "deadline": "2026-12-18",
+    "exit_order_id": "3bdea170-a334-4dc9-a58e-6c701900c311",
+    "exit_kind": "cls",
+    "exit_reason": "planned exit at end of holding period (market-on-close)"
   },
   {
     "id": "c8270b66",
@@ -143,9 +149,12 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.856422506Z",
-    "last_price": 152.29,
-    "unrealized_pct": -0.223,
-    "deadline": "2026-12-18"
+    "last_price": 153.71,
+    "unrealized_pct": 0.708,
+    "deadline": "2026-12-18",
+    "exit_order_id": "3c8da75b-dd1a-4a17-afa8-535620930fbc",
+    "exit_kind": "cls",
+    "exit_reason": "planned exit at end of holding period (market-on-close)"
   },
   {
     "id": "c36f919f",
@@ -178,9 +187,12 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T19:05:16.753396317Z",
-    "last_price": 67.69,
-    "unrealized_pct": 0.849,
-    "deadline": "2026-12-18"
+    "last_price": 68.07,
+    "unrealized_pct": 1.415,
+    "deadline": "2026-12-18",
+    "exit_order_id": "e4914a4e-714a-470b-8436-cf7c91ab1ce9",
+    "exit_kind": "cls",
+    "exit_reason": "planned exit at end of holding period (market-on-close)"
   },
   {
     "id": "3a25a0fc",
@@ -213,8 +225,11 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T20:02:30.125434954Z",
-    "last_price": 137.79,
-    "unrealized_pct": 0.577,
-    "deadline": "2026-12-18"
+    "last_price": 136.775,
+    "unrealized_pct": -0.164,
+    "deadline": "2026-12-18",
+    "exit_order_id": "37d708f5-d3e0-4207-b547-1f87fb5521ad",
+    "exit_kind": "cls",
+    "exit_reason": "planned exit at end of holding period (market-on-close)"
   }
 ]
