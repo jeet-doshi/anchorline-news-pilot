@@ -1,6 +1,6 @@
 {
-  "t": "2026-12-18T20:02:43.392167+00:00",
-  "equity": 100996.99,
+  "t": "2026-12-18T20:07:52.307724+00:00",
+  "equity": 100986.15,
   "cash": 66566.04,
   "last_equity": 100864.46,
   "market_open": true,
@@ -9,46 +9,46 @@
       "symbol": "BA",
       "qty": "44",
       "avg_entry_price": "152.63",
-      "current_price": "156.47",
-      "market_value": "6884.68",
-      "unrealized_pl": "168.96",
-      "unrealized_plpc": "0.02516"
+      "current_price": "156.545",
+      "market_value": "6887.98",
+      "unrealized_pl": "172.26",
+      "unrealized_plpc": "0.02565"
     },
     {
       "symbol": "DRTS",
       "qty": "579",
       "avg_entry_price": "12.69",
-      "current_price": "12.25",
-      "market_value": "7092.75",
-      "unrealized_pl": "-254.76",
-      "unrealized_plpc": "-0.03467"
+      "current_price": "12.23",
+      "market_value": "7081.17",
+      "unrealized_pl": "-266.34",
+      "unrealized_plpc": "-0.03625"
     },
     {
       "symbol": "MRK",
       "qty": "45",
       "avg_entry_price": "137",
-      "current_price": "136.421",
-      "market_value": "6138.945",
-      "unrealized_pl": "-26.055",
+      "current_price": "136.42",
+      "market_value": "6138.9",
+      "unrealized_pl": "-26.1",
       "unrealized_plpc": "-0.00423"
     },
     {
       "symbol": "RTX",
       "qty": "36",
       "avg_entry_price": "197.1",
-      "current_price": "200.711",
-      "market_value": "7225.596",
-      "unrealized_pl": "129.996",
-      "unrealized_plpc": "0.01832"
+      "current_price": "200.77",
+      "market_value": "7227.72",
+      "unrealized_pl": "132.12",
+      "unrealized_plpc": "0.01862"
     },
     {
       "symbol": "SHAK",
       "qty": "103",
       "avg_entry_price": "67.12",
-      "current_price": "68.825",
-      "market_value": "7088.975",
-      "unrealized_pl": "175.615",
-      "unrealized_plpc": "0.0254"
+      "current_price": "68.78",
+      "market_value": "7084.34",
+      "unrealized_pl": "170.98",
+      "unrealized_plpc": "0.02473"
     }
   ]
 }
