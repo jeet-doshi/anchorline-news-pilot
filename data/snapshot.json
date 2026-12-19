@@ -1,6 +1,6 @@
 {
-  "t": "2026-12-19T00:53:58.323784+00:00",
-  "equity": 101142.75,
+  "t": "2026-12-19T00:59:01.252243+00:00",
+  "equity": 101149.35,
   "cash": 66566.04,
   "last_equity": 100864.46,
   "market_open": false,
@@ -9,10 +9,10 @@
       "symbol": "BA",
       "qty": "44",
       "avg_entry_price": "152.63",
-      "current_price": "156.6",
-      "market_value": "6890.4",
-      "unrealized_pl": "174.68",
-      "unrealized_plpc": "0.02601"
+      "current_price": "156.75",
+      "market_value": "6897",
+      "unrealized_pl": "181.28",
+      "unrealized_plpc": "0.02699"
     },
     {
       "symbol": "DRTS",
