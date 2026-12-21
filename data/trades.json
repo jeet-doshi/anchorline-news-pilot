@@ -116,12 +116,12 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.851823646Z",
-    "last_price": 201.9,
-    "unrealized_pct": 2.435,
+    "last_price": 204.26,
+    "unrealized_pct": 3.633,
     "deadline": "2026-12-18",
-    "exit_order_id": null,
-    "exit_kind": null,
-    "exit_reason": "planned exit at end of holding period (market-on-close)"
+    "exit_order_id": "c8a9a8c0-9da6-4016-bda8-59108dad12a8",
+    "exit_kind": "day",
+    "exit_reason": "holding limit reached"
   },
   {
     "id": "c8270b66",
@@ -154,12 +154,12 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T16:03:46.856422506Z",
-    "last_price": 156.36,
-    "unrealized_pct": 2.444,
+    "last_price": 158.29,
+    "unrealized_pct": 3.708,
     "deadline": "2026-12-18",
-    "exit_order_id": null,
-    "exit_kind": null,
-    "exit_reason": "planned exit at end of holding period (market-on-close)"
+    "exit_order_id": "21241415-a4f7-484d-9ac1-55948640faae",
+    "exit_kind": "day",
+    "exit_reason": "holding limit reached"
   },
   {
     "id": "c36f919f",
@@ -192,12 +192,12 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T19:05:16.753396317Z",
-    "last_price": 68.88,
-    "unrealized_pct": 2.622,
+    "last_price": 68.1354,
+    "unrealized_pct": 1.513,
     "deadline": "2026-12-18",
-    "exit_order_id": null,
-    "exit_kind": null,
-    "exit_reason": "planned exit at end of holding period (market-on-close)"
+    "exit_order_id": "f6e73808-fe1f-49e9-b228-8ae6931596d3",
+    "exit_kind": "day",
+    "exit_reason": "holding limit reached"
   },
   {
     "id": "3a25a0fc",
@@ -230,12 +230,12 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-17T20:02:30.125434954Z",
-    "last_price": 136.4,
-    "unrealized_pct": -0.438,
+    "last_price": 135.17,
+    "unrealized_pct": -1.336,
     "deadline": "2026-12-18",
-    "exit_order_id": null,
-    "exit_kind": null,
-    "exit_reason": "planned exit at end of holding period (market-on-close)"
+    "exit_order_id": "f133f073-0f1a-4620-830a-622f8ea52d92",
+    "exit_kind": "day",
+    "exit_reason": "holding limit reached"
   },
   {
     "id": "dff2a1c6",
@@ -268,11 +268,11 @@
     },
     "model": "gemini-3.8-flash",
     "entry_time": "2026-12-18T15:32:34.976717724Z",
-    "last_price": 12.44,
-    "unrealized_pct": -1.97,
+    "last_price": 12.28,
+    "unrealized_pct": -3.231,
     "deadline": "2026-12-18",
-    "exit_order_id": null,
-    "exit_kind": null,
-    "exit_reason": "planned exit at end of holding period (market-on-close)"
+    "exit_order_id": "88cfdbc8-c27a-4dd3-a07d-bd241b7aa3fb",
+    "exit_kind": "day",
+    "exit_reason": "holding limit reached"
   }
 ]
